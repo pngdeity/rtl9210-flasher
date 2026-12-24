@@ -1,0 +1,4 @@
+title = "rtl9210-flasher secret detection"
+
+[extend]
+useDefault = true

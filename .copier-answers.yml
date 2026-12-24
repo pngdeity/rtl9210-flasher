@@ -1,0 +1,26 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+_commit: v1.0.0-37-gf1c3def
+_src_path: /home/nathan/repos/pngdeity/active/template
+author_email: pngdeity@tutanota.com
+author_name: Nathan Somers
+ci_provider: github
+fork_upstream: ''
+github_username: pngdeity
+include_annotation_gate: false
+include_contributing: true
+include_security: false
+include_shell_tooling: false
+include_tasks_lint: true
+languages:
+- python
+license_type: Apache-2.0
+python_scaffolding: application
+repo_description: Zero-root Linux USB BOT flasher, dumper, and config tool for Realtek
+    RTL9210/RTL9210B bridges
+repo_name: rtl9210-flasher
+use_apm: false
+use_codeowners: false
+use_commitizen: true
+use_devcontainer: true
+use_precommit: true
+use_prereg: false

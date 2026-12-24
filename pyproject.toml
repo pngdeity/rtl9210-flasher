@@ -1,0 +1,84 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rtl9210-flasher"
+version = "0.1.0"
+description = "Zero-root Linux USB BOT flasher, dumper, and config tool for Realtek RTL9210/RTL9210B bridges"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Nathan Somers", email = "pngdeity@tutanota.com" }]
+requires-python = ">=3.12"
+
+dependencies = [
+    "pyusb>=1.2.1",
+]
+
+[project.scripts]
+rtl9210-flasher = "rtl9210_flasher.cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=5",
+    "ruff>=0.8",
+    "mypy>=1.13",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=5",
+    "ruff>=0.8",
+    "mypy>=1.13",
+]
+
+[project.urls]
+Repository = "https://github.com/pngdeity/rtl9210-flasher"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "I",   # isort
+    "N",   # pep8-naming
+    "W",   # pycodestyle warnings
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+    "SIM", # flake8-simplify
+    "C4",  # flake8-comprehensions
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+
+[tool.ruff.lint.isort]
+known-first-party = ["rtl9210_flasher"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = ["usb", "usb.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --cov=rtl9210_flasher --cov-report=term-missing"
+
+[tool.coverage.run]
+source = ["rtl9210_flasher"]

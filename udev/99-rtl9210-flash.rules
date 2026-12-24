@@ -1,0 +1,5 @@
+# Grant plugdev access solely to Realtek RTL9210/RTL9210B USB bridges:
+#   0bda:9210 — normal main firmware mode
+#   0bda:9200 — golden/recovery firmware mode
+SUBSYSTEM=="usb", ATTR{idVendor}=="0bda", ATTR{idProduct}=="9210", MODE="0660", GROUP="plugdev"
+SUBSYSTEM=="usb", ATTR{idVendor}=="0bda", ATTR{idProduct}=="9200", MODE="0660", GROUP="plugdev"
